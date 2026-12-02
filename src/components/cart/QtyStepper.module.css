@@ -1,0 +1,35 @@
+.stepper {
+  display: inline-grid;
+  grid-template-columns: 32px 32px 32px;
+  height: 32px;
+  border: var(--rule);
+}
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  transition: background-color var(--dur-1) var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn:disabled {
+  color: var(--stone);
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline-offset: -3px;
+}
+
+.value {
+  display: grid;
+  place-items: center;
+  border-inline: var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}

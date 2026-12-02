@@ -1,0 +1,235 @@
+.tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ---- Media ------------------------------------------------------------- */
+.media {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.mediaLink {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.frame {
+  flex: none;
+}
+
+.frame img {
+  transition:
+    opacity var(--dur-3) var(--ease),
+    transform 900ms var(--ease);
+}
+
+/* Second photograph: stacked on top, revealed on hover. */
+.alt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease);
+}
+
+/* Spec sheet: slides up from the bottom edge. */
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--s-3);
+  background: var(--paper);
+  border-top: var(--rule);
+  transform: translateY(101%);
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.sheet > div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--s-2);
+  padding-block: 3px;
+  border-bottom: var(--rule-soft);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.sheet > div:last-child {
+  border-bottom: 0;
+}
+
+.sheet dt {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+  padding-top: 0.15em;
+}
+
+.sheet dd {
+  margin: 0;
+}
+
+/* Cursor label */
+.cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .alt,
+  .tile:focus-within .alt {
+    opacity: 1;
+  }
+
+  .tile:hover .sheet,
+  .tile:focus-within .sheet {
+    transform: translateY(0);
+  }
+
+  .tile:hover .frame img {
+    transform: scale(1.03);
+  }
+
+  .mediaLink {
+    cursor: none;
+  }
+
+  .cursor {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    padding: var(--s-1) var(--s-2);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: var(--t-meta);
+    letter-spacing: var(--track-meta);
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    /* position follows the pointer instantly; only opacity/scale animate */
+    translate: var(--cx, 50%) var(--cy, 50%);
+    transform: translate(-50%, -50%);
+    scale: 0.85;
+    transition:
+      opacity var(--dur-1) var(--ease),
+      scale var(--dur-1) var(--ease);
+  }
+
+  .mediaLink:hover .cursor {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ---- Overlays: tags + save --------------------------------------------- */
+.tags {
+  position: absolute;
+  top: var(--s-2);
+  left: var(--s-2);
+  display: flex;
+  gap: var(--s-1);
+  pointer-events: none;
+}
+
+.tag {
+  padding: 2px var(--s-2);
+  background: var(--paper);
+  border: var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+
+.tag_sale {
+  background: var(--clay-text);
+  border-color: var(--clay-text);
+  color: var(--paper);
+}
+
+.save {
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-2);
+  z-index: 4;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .save:not([aria-pressed='true']) {
+    opacity: 0;
+    transition: opacity var(--dur-1) var(--ease);
+  }
+  .tile:hover .save,
+  .save:focus-visible {
+    opacity: 1;
+  }
+}
+
+/* ---- Meta -------------------------------------------------------------- */
+.meta {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border-top: var(--rule);
+}
+
+.sku {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--stone-ink);
+}
+
+.name {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  line-height: 1;
+}
+
+.nameLink:hover {
+  color: var(--clay-text);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-1);
+}
+
+.swatches {
+  display: flex;
+  gap: 3px;
+}
+
+.swatches li {
+  width: 10px;
+  height: 10px;
+  background: var(--swatch);
+  border: 1px solid rgb(20 20 20 / 0.35);
+}
+
+/* ---- Feature tile (2×2) ------------------------------------------------ */
+.feature .name {
+  font-size: var(--t-l);
+}
+
+@media (min-width: 720px) {
+  .feature .mediaLink > .frame:first-child {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 320px;
+  }
+}

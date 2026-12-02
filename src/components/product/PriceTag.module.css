@@ -1,0 +1,17 @@
+.price {
+  display: inline-flex;
+  gap: var(--s-2);
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.sale {
+  color: var(--clay-text);
+}
+
+.was {
+  color: var(--stone-ink);
+}

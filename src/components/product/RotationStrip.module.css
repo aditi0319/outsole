@@ -1,0 +1,42 @@
+.section {
+  margin-top: var(--s-9);
+}
+
+.strip {
+  position: relative; /* contains absolutely-positioned descendants (e.g. visually-hidden labels) so they can’t widen the page */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 72%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.cell {
+  display: flex;
+  scroll-snap-align: start;
+  border-right: var(--rule);
+  border-bottom: var(--rule);
+}
+
+.cell > * {
+  flex: 1;
+}
+
+@media (min-width: 720px) {
+  .strip {
+    grid-auto-columns: 40%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .strip {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, 1fr);
+    overflow: visible;
+  }
+
+  .cell:last-child {
+    border-right: 0;
+  }
+}

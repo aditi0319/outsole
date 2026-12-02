@@ -1,0 +1,170 @@
+/* ---- Top bar: ink strip, scrolls away ---------------------------------- */
+.topbar {
+  height: var(--topbar-h);
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--gutter);
+}
+
+.wide {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .topbar {
+    justify-content: space-between;
+  }
+  .wide {
+    display: block;
+  }
+  .topbar > :nth-child(3) {
+    color: var(--paper-dim);
+  }
+}
+
+/* ---- Sticky ruled header ------------------------------------------------ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--paper);
+  border-bottom: var(--rule);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  height: var(--header-h);
+}
+
+.logoCell {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter);
+  font-size: 18px; /* sets logo height */
+}
+
+@media (min-width: 960px) {
+  .logoCell {
+    font-size: 22px;
+    border-right: var(--rule);
+    padding-right: var(--s-7);
+  }
+}
+
+/* ---- Desktop nav: each item a ruled cell -------------------------------- */
+.nav {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .nav {
+    display: block;
+  }
+  .nav ul {
+    display: flex;
+    height: 100%;
+  }
+  .nav li {
+    border-right: var(--rule);
+  }
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 100%;
+  padding-inline: var(--s-5);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  transition: background-color var(--dur-1) var(--ease);
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 3px;
+  background: var(--clay);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.navLink:hover::after,
+.navLink[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.navLink:focus-visible {
+  outline-offset: -4px;
+}
+
+.idx {
+  color: var(--stone-ink);
+}
+
+.navLink[aria-current='page'] .idx {
+  color: var(--clay-text);
+}
+
+/* ---- Utilities: Search / Saved / Bag / Menu ----------------------------- */
+.utils {
+  display: flex;
+}
+
+.util {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--s-4);
+  border-left: var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+.util:hover {
+  background: var(--paper-2);
+}
+
+.util:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (min-width: 960px) {
+  .util {
+    padding-inline: var(--s-5);
+  }
+}
+
+/* A bag with something in it reads as a filled block. */
+.bagFilled,
+.bagFilled:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.desktopOnly {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .desktopOnly {
+    display: flex;
+  }
+  .menuBtn {
+    display: none;
+  }
+}

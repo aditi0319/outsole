@@ -1,0 +1,22 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+}
+
+.bars {
+  display: flex;
+  height: 56px;
+}
+
+.bars span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.text {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.3em;
+}

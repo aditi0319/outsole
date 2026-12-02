@@ -1,0 +1,159 @@
+.section {
+  margin-top: var(--s-9);
+}
+
+.grid {
+  display: grid;
+}
+
+/* ---- Index card -------------------------------------------------------- */
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--s-5);
+  padding: var(--s-6) var(--gutter);
+}
+
+.sku {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--clay-text);
+}
+
+.sku span {
+  color: var(--stone-ink);
+}
+
+.name {
+  font-size: var(--t-xl);
+}
+
+.summary {
+  max-width: 38ch;
+  font-size: var(--t-m);
+  line-height: 1.35;
+}
+
+.specs {
+  border-top: var(--rule);
+}
+
+.specs > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--s-3);
+  padding-block: var(--s-2);
+  border-bottom: var(--rule-soft);
+  font-size: 0.875rem;
+}
+
+.specs dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+  padding-top: 0.15em;
+}
+
+.specs dd {
+  margin: 0;
+}
+
+/* ---- Size availability strip ------------------------------------------- */
+.sizesLabel {
+  margin-bottom: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+
+.sizeRow {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border-left: var(--rule);
+}
+
+.size {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border: var(--rule);
+  border-left: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+}
+
+.out {
+  color: var(--stone-ink);
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.5px),
+    var(--stone) calc(50% - 0.5px),
+    var(--stone) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+
+.na {
+  color: var(--stone);
+  background: var(--paper-2);
+}
+
+.buy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  padding-top: var(--s-2);
+}
+
+.buy > p {
+  font-size: 1rem;
+}
+
+/* ---- Images ------------------------------------------------------------ */
+.main,
+.detail {
+  margin: 0;
+}
+
+.detail {
+  padding: var(--s-5) var(--gutter) 0;
+  width: 70%;
+  margin-left: auto;
+}
+
+.figcap {
+  padding-top: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: 4fr 5fr 3fr;
+  }
+
+  .card {
+    padding-top: var(--s-7);
+    border-right: var(--rule);
+  }
+
+  .main {
+    border-right: var(--rule);
+  }
+
+  /* Detail image sits low, off the main's baseline — deliberately uneven. */
+  .detail {
+    width: auto;
+    align-self: end;
+    padding: var(--s-9) var(--s-5) var(--s-5);
+  }
+}

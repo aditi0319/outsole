@@ -1,0 +1,118 @@
+/* ---- Page head --------------------------------------------------------- */
+.head {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5) var(--gutter) var(--s-5);
+  border-bottom: var(--rule);
+  overflow: hidden;
+}
+
+.crumb {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+}
+
+.section {
+  color: var(--clay-text);
+}
+
+.title {
+  font-size: clamp(4rem, 2rem + 11vw, 15rem);
+  line-height: 0.82;
+  text-wrap: balance;
+  margin-left: -0.04em; /* optical: Anton's side bearing */
+}
+
+.blurb {
+  max-width: 40ch;
+  font-size: var(--t-m);
+  line-height: 1.35;
+}
+
+@media (min-width: 960px) {
+  .head {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'crumb crumb'
+      'title blurb';
+    align-items: end;
+    padding-top: var(--s-6);
+  }
+  .crumb {
+    grid-area: crumb;
+  }
+  .title {
+    grid-area: title;
+  }
+  .blurb {
+    grid-area: blurb;
+    max-width: 30ch;
+    padding-bottom: 0.4em;
+    text-align: right;
+  }
+}
+
+/* ---- Body: filters | results ------------------------------------------- */
+.body {
+  display: grid;
+}
+
+.aside {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .body {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .aside {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-h) + 49px);
+    align-self: start;
+    max-height: calc(100dvh - var(--header-h) - 49px);
+    overflow-y: auto;
+    border-right: var(--rule);
+    scrollbar-width: thin;
+  }
+}
+
+.results {
+  min-width: 0;
+}
+
+.list {
+  border-top: 0;
+}
+
+/* ---- Empty ------------------------------------------------------------- */
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+  padding: var(--s-8) var(--gutter);
+}
+
+.emptyCount {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.emptyText {
+  font-size: var(--t-m);
+  max-width: 30ch;
+}
+
+.showBtn {
+  width: 100%;
+}

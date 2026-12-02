@@ -1,0 +1,58 @@
+.marquee {
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  border-block: var(--rule);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll var(--speed) linear infinite;
+}
+
+.marquee:hover .track,
+.marquee:focus-within .track {
+  animation-play-state: paused;
+}
+
+.run {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.item {
+  padding-block: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* A tiny tread block between items: three stripes. */
+.sep {
+  width: 18px;
+  height: 9px;
+  margin-inline: var(--s-5);
+  background: repeating-linear-gradient(to bottom, var(--clay) 0 1px, transparent 1px 4px);
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .track {
+    animation: none;
+  }
+  .run[aria-hidden] {
+    display: none;
+  }
+}

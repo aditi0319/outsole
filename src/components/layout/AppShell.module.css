@@ -1,0 +1,7 @@
+.main {
+  min-height: 70vh;
+}
+
+.main:focus {
+  outline: none;
+}

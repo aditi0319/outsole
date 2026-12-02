@@ -1,0 +1,87 @@
+/* ==========================================================================
+   OUTSOLE — design tokens
+   Paper + ink first. Clay and moss are seasoning, not sauce.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour ---------------------------------------------------------- */
+  --paper: #F1EDE4;
+  --paper-2: #E8E3D8;          /* recessed panels, image wells */
+  --ink: #141414;
+  --clay: #C2502E;             /* accent fills, borders, large type */
+  --clay-text: #A3401F;        /* clay for small text on paper (AA 5.4:1) */
+  --moss: #5B6346;             /* secondary accent: story band, in-stock */
+  --stone: #A8A196;            /* hairlines, meta text on paper */
+  --stone-ink: #625C54;        /* stone darkened to pass AA on paper and paper-2 */
+  --paper-dim: rgb(241 237 228 / 0.62); /* meta text on ink */
+  --line-on-ink: rgb(241 237 228 / 0.22);
+
+  /* ---- Type families --------------------------------------------------- */
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* ---- Type scale (fluid, 360px → 1600px) ------------------------------ */
+  --t-mega: clamp(4.5rem, 1.9rem + 11.5vw, 17.5rem);
+  --t-xl:   clamp(3rem, 1.9rem + 4.9vw, 8rem);
+  --t-l:    clamp(2rem, 1.6rem + 1.8vw, 3.5rem);
+  --t-m:    clamp(1.25rem, 1.18rem + 0.3vw, 1.5rem);
+  --t-body: clamp(0.9375rem, 0.92rem + 0.08vw, 1rem);
+  --t-meta: clamp(0.6875rem, 0.67rem + 0.08vw, 0.75rem);
+
+  --lh-display: 0.88;
+  --lh-body: 1.55;
+  --track-display: -0.005em;
+  --track-meta: 0.06em;
+
+  /* ---- Spacing (4px base) ---------------------------------------------- */
+  --s-1: 0.25rem;   /*   4 */
+  --s-2: 0.5rem;    /*   8 */
+  --s-3: 0.75rem;   /*  12 */
+  --s-4: 1rem;      /*  16 */
+  --s-5: 1.5rem;    /*  24 */
+  --s-6: 2rem;      /*  32 */
+  --s-7: 3rem;      /*  48 */
+  --s-8: 4rem;      /*  64 */
+  --s-9: 6rem;      /*  96 */
+  --s-10: 10rem;    /* 160 */
+
+  /* ---- Lines, shape ---------------------------------------------------- */
+  --rule: 1px solid var(--ink);
+  --rule-soft: 1px solid var(--stone);
+  --radius: 0;
+  --radius-input: 2px;
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --gutter: var(--s-4);
+  --max-width: 1600px;
+  --header-h: 56px;
+  --topbar-h: 28px;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --dur-1: 180ms;
+  --dur-2: 320ms;
+  --dur-3: 600ms;
+
+  /* ---- Stacking -------------------------------------------------------- */
+  --z-header: 50;
+  --z-drawer: 80;
+  --z-modal: 90;
+  --z-grain: 100;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --gutter: var(--s-6);
+    --header-h: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+}

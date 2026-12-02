@@ -1,0 +1,229 @@
+/* ---- Gallery | info ---------------------------------------------------- */
+.top {
+  display: grid;
+  border-bottom: var(--rule);
+}
+
+.info {
+  display: grid;
+  align-content: start;
+  gap: var(--s-5);
+  padding: var(--s-5) var(--gutter) var(--s-6);
+}
+
+@media (min-width: 960px) {
+  .top {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .info {
+    position: sticky;
+    top: var(--header-h);
+    align-self: start;
+    border-left: var(--rule);
+    padding-top: var(--s-5);
+  }
+}
+
+/* ---- Breadcrumb -------------------------------------------------------- */
+.crumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+}
+
+.crumb li + li::before {
+  content: '/';
+  margin-right: var(--s-2);
+}
+
+.crumb a:hover {
+  color: var(--ink);
+}
+
+.crumb [aria-current] {
+  color: var(--ink);
+}
+
+/* ---- Title block ------------------------------------------------------- */
+.head {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.sku {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  color: var(--clay-text);
+}
+
+.tag,
+.tag_new,
+.tag_sale {
+  padding: 1px var(--s-2);
+  border: var(--rule);
+  color: var(--ink);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+}
+
+.tag_sale {
+  background: var(--clay-text);
+  border-color: var(--clay-text);
+  color: var(--paper);
+}
+
+.name {
+  font-size: clamp(3rem, 2rem + 3.6vw, 5.5rem);
+  line-height: 0.86;
+}
+
+.price {
+  font-size: 1rem;
+}
+
+.summary {
+  max-width: 44ch;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+/* ---- Actions ----------------------------------------------------------- */
+.actions {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.addBtn {
+  flex: 1;
+  min-height: 56px;
+}
+
+.saveBtn {
+  padding-inline: var(--s-4);
+}
+
+.added {
+  min-height: 1.4em;
+  margin-top: calc(var(--s-3) * -1);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: 0.02em;
+}
+
+.addedLink {
+  border-bottom: 1px solid currentColor;
+}
+
+.addedLink:hover {
+  color: var(--clay-text);
+}
+
+.promises {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: var(--rule-soft);
+  padding-top: var(--s-3);
+  gap: var(--s-2) var(--s-4);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+}
+
+.promises li::before {
+  content: '■ ';
+  color: var(--moss);
+}
+
+/* ---- Spec sheet -------------------------------------------------------- */
+.specSection {
+  margin-top: var(--s-8);
+}
+
+.specGrid {
+  display: grid;
+}
+
+.specs > div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--gutter);
+  border-bottom: var(--rule-soft);
+}
+
+.specs dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+  padding-top: 0.2em;
+}
+
+.specs dd {
+  margin: 0;
+}
+
+.details details {
+  border-bottom: var(--rule);
+}
+
+.details summary {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--s-4) var(--gutter);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details summary::after {
+  content: '+';
+}
+
+.details details[open] summary::after {
+  content: '−';
+}
+
+.details summary:hover {
+  background: var(--paper-2);
+}
+
+.details summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.details p {
+  max-width: 52ch;
+  padding: 0 var(--gutter) var(--s-5);
+  color: #3a3833;
+}
+
+@media (min-width: 960px) {
+  .specGrid {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .details {
+    border-left: var(--rule);
+  }
+}

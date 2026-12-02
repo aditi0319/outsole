@@ -1,0 +1,89 @@
+.guide {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-5);
+}
+
+.lede {
+  font-size: 0.9375rem;
+}
+
+.lede strong {
+  font-weight: 600;
+}
+
+.table {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  border-top: var(--rule);
+}
+
+.table th,
+.table td {
+  padding: var(--s-2) var(--s-3);
+  text-align: left;
+  border-bottom: var(--rule-soft);
+}
+
+.table thead th {
+  font-size: var(--t-meta);
+  font-weight: 400;
+  letter-spacing: var(--track-meta);
+  color: var(--stone-ink);
+  border-bottom: var(--rule);
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.selected {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.selected td,
+.selected th {
+  border-color: var(--ink);
+}
+
+.na {
+  color: var(--stone);
+}
+
+.soldOut {
+  color: var(--clay-text);
+}
+
+.selected .soldOut {
+  color: inherit;
+}
+
+.measureTitle {
+  margin-bottom: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+  font-size: 0.9375rem;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+}
+
+.stepNum {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  color: var(--clay-text);
+  padding-top: 0.2em;
+}

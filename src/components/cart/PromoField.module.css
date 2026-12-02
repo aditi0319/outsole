@@ -1,0 +1,116 @@
+.fieldLabel {
+  display: block;
+  margin-bottom: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+}
+
+.row {
+  display: flex;
+  border: var(--rule);
+}
+
+.input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 44px;
+  padding: 0 var(--s-3);
+  background: transparent;
+  border: 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+
+.input::placeholder {
+  color: var(--stone);
+}
+
+.input:focus-visible {
+  outline-offset: -3px;
+}
+
+.input[aria-invalid='true'] {
+  background: rgb(194 80 46 / 0.08);
+}
+
+.apply {
+  padding-inline: var(--s-4);
+  border-left: var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+
+.apply:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.apply:focus-visible {
+  outline-offset: -3px;
+}
+
+.error {
+  min-height: 1.4em;
+  margin-top: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  color: var(--clay-text);
+}
+
+/* ---- Applied state ----------------------------------------------------- */
+.applied {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-1) var(--s-3);
+  padding: var(--s-3);
+  border: 1px dashed var(--ink);
+}
+
+.code {
+  display: grid;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: var(--track-meta);
+}
+
+.label {
+  font-size: var(--t-meta);
+  color: var(--stone-ink);
+  text-transform: uppercase;
+}
+
+.saving {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--moss);
+}
+
+.lapsed {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  color: var(--clay-text);
+}
+
+.remove {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+  border-bottom: 1px solid currentColor;
+}
+
+.remove:hover {
+  color: var(--clay-text);
+}

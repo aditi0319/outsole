@@ -1,0 +1,35 @@
+.summary {
+  padding: var(--s-4);
+  border: 1px solid var(--clay);
+  box-shadow: inset 4px 0 0 var(--clay);
+  background: rgb(194 80 46 / 0.06);
+}
+
+.title {
+  margin-bottom: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--clay-text);
+}
+
+.list {
+  display: grid;
+  gap: var(--s-1);
+  padding-left: var(--s-4);
+  font-size: 0.875rem;
+}
+
+.list a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.list a:hover {
+  color: var(--clay-text);
+}
+
+.list strong {
+  font-weight: 600;
+}

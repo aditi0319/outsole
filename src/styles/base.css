@@ -1,0 +1,78 @@
+html {
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  font-feature-settings: 'ss01', 'kern';
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--clay);
+  color: var(--paper);
+}
+
+/* One focus style, everywhere. Visible on paper and on ink. */
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+/* Skip link: off-canvas until focused */
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  z-index: calc(var(--z-grain) + 1);
+  padding: var(--s-2) var(--s-3);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  top: var(--s-2);
+}
+
+/* ---- Print: strip the chrome --------------------------------------------- */
+@media print {
+  .no-print,
+  .skip-link {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+}

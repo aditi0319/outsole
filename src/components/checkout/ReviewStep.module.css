@@ -1,0 +1,43 @@
+.review {
+  border-top: var(--rule);
+}
+
+.block {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+  border-bottom: var(--rule-soft);
+}
+
+.title {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+  padding-top: 0.2em;
+}
+
+.body {
+  display: grid;
+  margin: 0;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.edit {
+  margin: 0;
+}
+
+.edit button {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+}
+
+.edit button:hover {
+  color: var(--clay-text);
+}

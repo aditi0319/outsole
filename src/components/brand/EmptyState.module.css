@@ -1,0 +1,72 @@
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+  padding: var(--s-7) var(--gutter) var(--s-8);
+}
+
+.print {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: var(--s-4);
+}
+
+.mark {
+  flex: none;
+  font-size: clamp(96px, 14vw, 180px);
+}
+
+/* Tread stripes running out of the mark, fading as they go. */
+.trail {
+  flex: 1;
+  height: calc(clamp(96px, 14vw, 180px) * 0.42);
+  background: repeating-linear-gradient(to bottom, var(--ink) 0 2px, transparent 2px 9px);
+  mask-image: linear-gradient(to right, black, transparent 85%);
+  -webkit-mask-image: linear-gradient(to right, black, transparent 85%);
+  margin-left: var(--s-3);
+  opacity: 0.85;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.text {
+  max-width: 34ch;
+  font-size: var(--t-m);
+  line-height: 1.35;
+  margin-bottom: var(--s-3);
+}
+
+/* Inside the drawer */
+.compact {
+  padding: var(--s-6) var(--gutter);
+}
+
+.compact .mark {
+  font-size: 88px;
+}
+
+.compact .trail {
+  height: 37px;
+}
+
+.compact .title {
+  font-size: var(--t-l);
+}
+
+.compact .text {
+  font-size: 1rem;
+}

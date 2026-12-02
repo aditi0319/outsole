@@ -1,0 +1,15 @@
+.foot {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--s-2);
+}
+
+.actions [aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

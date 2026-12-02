@@ -1,0 +1,26 @@
+.logo {
+  height: 1em;
+  width: auto;
+}
+
+/* Shown only until the real SVGs are in src/assets/brand/ */
+.fallback {
+  font-family: var(--font-display);
+  font-size: 1.25em;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.mark {
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+}
+
+.markFallback {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 0.12em solid currentColor;
+  border-radius: 50%;
+}

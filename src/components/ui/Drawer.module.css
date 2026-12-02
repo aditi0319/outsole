@@ -1,0 +1,78 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(20 20 20 / 0.45);
+}
+
+.panel {
+  position: absolute;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(460px, 100%);
+  border-left: var(--rule);
+}
+
+.bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 88dvh;
+  border-top: var(--rule);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  min-height: var(--header-h);
+  border-bottom: var(--rule);
+}
+
+.title {
+  align-self: center;
+  padding-inline: var(--gutter);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+}
+
+.close {
+  padding-inline: var(--s-5);
+  border-left: var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+
+.close:hover {
+  background: var(--paper-2);
+}
+
+.close:focus-visible {
+  outline-offset: -4px;
+}
+
+.body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.foot {
+  border-top: var(--rule);
+  padding: var(--s-4) var(--gutter);
+}

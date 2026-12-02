@@ -1,0 +1,136 @@
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  float: left;
+}
+
+.legend + * {
+  clear: both;
+}
+
+.systems {
+  display: inline-flex;
+  border: var(--rule-soft);
+}
+
+.sys {
+  padding: 2px var(--s-2);
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  color: var(--stone-ink);
+}
+
+.sysOn {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.guide {
+  margin-left: auto;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+}
+
+.guide:hover {
+  color: var(--clay-text);
+}
+
+/* ---- Grid of sizes ----------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: var(--rule);
+  border-left: var(--rule);
+}
+
+.grid:focus {
+  outline: none;
+}
+
+.invalid {
+  border-color: var(--clay);
+  box-shadow: 0 0 0 1px var(--clay);
+}
+
+.size {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-right: var(--rule);
+  border-bottom: var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.size:hover {
+  background: var(--paper-2);
+}
+
+.size:has(input:focus-visible) {
+  outline: 2px solid var(--clay);
+  outline-offset: -4px;
+}
+
+.on,
+.on:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.out {
+  color: var(--stone);
+  cursor: not-allowed;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.5px),
+    var(--stone) calc(50% - 0.5px),
+    var(--stone) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+
+.out:hover {
+  background-color: transparent;
+}
+
+@media (min-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  }
+}
+
+/* ---- Message ----------------------------------------------------------- */
+.msg {
+  min-height: 1.5em;
+  margin-top: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: 0.02em;
+  color: var(--clay-text);
+}
+
+.msgAlert {
+  font-weight: 500;
+}

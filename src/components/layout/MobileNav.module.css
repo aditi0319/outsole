@@ -1,0 +1,110 @@
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--ink);
+  color: var(--paper);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---- Top row mirrors the header so the switch feels like a page flip --- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  height: calc(var(--header-h) + var(--topbar-h));
+  border-bottom: 1px solid var(--line-on-ink);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter);
+  font-size: 18px;
+}
+
+.close {
+  padding-inline: var(--s-5);
+  border-left: 1px solid var(--line-on-ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+
+.close:focus-visible,
+.logo:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---- The index ---------------------------------------------------------- */
+.list {
+  padding-block: var(--s-4);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  align-items: baseline;
+  padding: var(--s-2) var(--gutter);
+  border-bottom: 1px solid var(--line-on-ink);
+}
+
+.idx,
+.count {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 16vw, 6rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  transition: color var(--dur-1) var(--ease);
+}
+
+.item:hover .name,
+.item:focus-visible .name {
+  color: var(--clay);
+}
+
+.item:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ---- Utility strip ------------------------------------------------------ */
+.strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line-on-ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+
+.strip a {
+  padding: var(--s-4) var(--gutter);
+  border-bottom: 1px solid var(--line-on-ink);
+}
+
+.strip a:nth-child(odd) {
+  border-right: 1px solid var(--line-on-ink);
+}
+
+.strip a:focus-visible {
+  outline-offset: -4px;
+}
+
+.tagline {
+  grid-column: 1 / -1;
+  padding: var(--s-4) var(--gutter) var(--s-5);
+  color: var(--paper-dim);
+}

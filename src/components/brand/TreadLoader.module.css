@@ -1,0 +1,60 @@
+.wrap {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s-4);
+  color: var(--stone-ink);
+}
+
+.tread {
+  display: grid;
+  gap: 5px;
+  width: 72px;
+}
+
+.tread span {
+  height: 3px;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: lay 1.4s var(--ease) infinite;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+/* Tread lines narrow towards top and bottom, like the curve of a sole. */
+.tread span:nth-child(1),
+.tread span:nth-child(6) {
+  margin-inline: 18px;
+}
+.tread span:nth-child(2),
+.tread span:nth-child(5) {
+  margin-inline: 6px;
+}
+
+@keyframes lay {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  45% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  55% {
+    transform: scaleX(1);
+    transform-origin: right center;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tread span {
+    animation: none;
+    transform: scaleX(1);
+    opacity: 0.5;
+  }
+}

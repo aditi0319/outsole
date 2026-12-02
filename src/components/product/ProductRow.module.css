@@ -1,0 +1,113 @@
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  grid-template-areas:
+    'thumb sku price'
+    'thumb name name'
+    'thumb sizes save';
+  column-gap: var(--s-3);
+  row-gap: 2px;
+  align-items: center;
+  padding: var(--s-2) var(--gutter);
+  border-bottom: var(--rule);
+  transition: background-color var(--dur-1) var(--ease);
+}
+
+.row:hover {
+  background: var(--paper-2);
+}
+
+.thumb {
+  grid-area: thumb;
+  align-self: stretch;
+}
+
+.sku,
+.cat,
+.sizes {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+}
+
+.sku {
+  grid-area: sku;
+}
+
+.name {
+  grid-area: name;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+/* Stretched link: the whole row is clickable, the Save button sits above it. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.row:has(.link:focus-visible) {
+  outline: 2px solid var(--clay);
+  outline-offset: -2px;
+}
+
+.cat,
+.swatches {
+  display: none;
+}
+
+.sizes {
+  grid-area: sizes;
+}
+
+.price {
+  grid-area: price;
+  justify-self: end;
+}
+
+.save {
+  grid-area: save;
+  justify-self: end;
+  position: relative;
+  z-index: 1;
+}
+
+.swatches li {
+  width: 10px;
+  height: 10px;
+  background: var(--swatch);
+  border: 1px solid rgb(20 20 20 / 0.35);
+}
+
+@media (min-width: 960px) {
+  .row {
+    grid-template-columns: 56px 6rem minmax(12rem, 2fr) 7rem 1.4fr 4rem 9rem 6.5rem;
+    grid-template-areas: 'thumb sku name cat sizes swatches price save';
+    column-gap: var(--s-4);
+  }
+
+  .cat {
+    display: block;
+  }
+
+  .swatches {
+    display: flex;
+    gap: 3px;
+  }
+
+  .name {
+    font-size: 1.5rem;
+  }
+
+  .row:hover .name {
+    color: var(--clay-text);
+  }
+}

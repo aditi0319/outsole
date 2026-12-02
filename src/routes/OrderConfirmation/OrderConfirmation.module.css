@@ -1,0 +1,240 @@
+.page {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-6) var(--gutter) 0;
+}
+
+@media (min-width: 960px) {
+  .page {
+    grid-template-columns: 1fr 480px 1fr;
+    grid-template-areas: 'intro slip .' '. actions .';
+    align-items: start;
+    column-gap: var(--s-7);
+    padding-top: var(--s-8);
+  }
+  .intro {
+    grid-area: intro;
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+  .slip {
+    grid-area: slip;
+  }
+  .actions {
+    grid-area: actions;
+  }
+}
+
+/* ---- Intro ------------------------------------------------------------- */
+.intro {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--moss);
+}
+
+.title {
+  font-size: var(--t-l);
+}
+
+.lede {
+  max-width: 32ch;
+  font-size: 0.9375rem;
+  color: #3a3833;
+}
+
+.lede strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---- The slip ---------------------------------------------------------- */
+/* Perforated top and bottom edges: paper-coloured notches cut into a white slip. */
+.slip {
+  --slip: #fbfaf6;
+  --notch: 6px;
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
+  padding: var(--s-6) var(--s-5) var(--s-5);
+  background: var(--slip);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  box-shadow: 0 0 0 1px rgb(20 20 20 / 0.12);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 50% 0, #0000 98%, #000) top / calc(var(--notch) * 3) 51% repeat-x,
+    radial-gradient(circle var(--notch) at 50% 100%, #0000 98%, #000) bottom / calc(var(--notch) * 3) 51% repeat-x;
+  mask:
+    radial-gradient(circle var(--notch) at 50% 0, #0000 98%, #000) top / calc(var(--notch) * 3) 51% repeat-x,
+    radial-gradient(circle var(--notch) at 50% 100%, #0000 98%, #000) bottom / calc(var(--notch) * 3) 51% repeat-x;
+}
+
+.slipHead {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px dashed var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: var(--t-meta);
+}
+
+.logo {
+  font-size: 22px;
+}
+
+.facts > div,
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-block: 3px;
+}
+
+.facts dt,
+.totals dt {
+  text-transform: uppercase;
+  letter-spacing: var(--track-meta);
+  font-size: var(--t-meta);
+  color: var(--stone-ink);
+}
+
+.facts dd,
+.totals dd {
+  margin: 0;
+  text-align: right;
+}
+
+.block {
+  padding-top: var(--s-4);
+  border-top: 1px dashed var(--ink);
+}
+
+.blockTitle {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--s-2);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--stone-ink);
+}
+
+.items {
+  display: grid;
+  gap: var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.itemLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.itemName {
+  text-transform: uppercase;
+}
+
+/* Dotted leader between item and price, like a printed price list. */
+.leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1px dotted var(--stone-ink);
+  transform: translateY(-3px);
+}
+
+.itemMeta {
+  font-size: var(--t-meta);
+  color: var(--stone-ink);
+}
+
+.totals {
+  padding-top: var(--s-3);
+  border-top: 1px dashed var(--ink);
+}
+
+.grand {
+  margin-top: var(--s-2);
+  padding-top: var(--s-2) !important;
+  border-top: var(--rule);
+  align-items: baseline;
+}
+
+.grand dt {
+  color: var(--ink) !important;
+}
+
+.grand dd {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+}
+
+.address {
+  display: grid;
+  font-style: normal;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.slipFoot {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding-top: var(--s-4);
+  border-top: 1px dashed var(--ink);
+  font-size: var(--t-meta);
+  text-align: center;
+  color: var(--stone-ink);
+}
+
+.slipFoot p:first-child {
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* ---- Actions ----------------------------------------------------------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+/* ---- Print: just the slip ---------------------------------------------- */
+@media print {
+  .page {
+    display: block;
+    padding: 0;
+  }
+  .intro {
+    display: none;
+  }
+  .slip {
+    margin: 0 auto;
+    box-shadow: none;
+    -webkit-mask: none;
+    mask: none;
+    border: 1px dashed #000;
+  }
+}

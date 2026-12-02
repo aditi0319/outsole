@@ -1,0 +1,84 @@
+.readout {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  height: 20px;
+}
+
+/* Rail + the selected span between the two thumbs */
+.track::before,
+.track::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.track::before {
+  left: 0;
+  right: 0;
+  background: var(--stone);
+}
+
+.track::after {
+  left: var(--lo);
+  right: calc(100% - var(--hi));
+  height: 3px;
+  background: var(--ink);
+}
+
+.track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: none;
+}
+
+.track input:focus-visible {
+  outline: none;
+}
+
+/* Thumbs: small ink squares. Only the thumbs take pointer events. */
+.track input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  pointer-events: auto;
+  cursor: grab;
+  position: relative;
+  z-index: 1;
+}
+
+.track input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.track input:focus-visible::-webkit-slider-thumb {
+  background: var(--clay);
+  border-color: var(--clay);
+}
+
+.track input:focus-visible::-moz-range-thumb {
+  background: var(--clay);
+  border-color: var(--clay);
+}

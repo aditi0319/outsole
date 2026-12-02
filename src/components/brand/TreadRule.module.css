@@ -1,0 +1,26 @@
+.rule {
+  --stripe: var(--ink);
+  --bg: var(--paper);
+  position: relative;
+  height: 13px;
+  background: repeating-linear-gradient(to bottom, var(--stripe) 0 1px, transparent 1px 4px);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter);
+}
+
+.ink {
+  --stripe: var(--ink);
+  --bg: var(--paper);
+}
+
+.light {
+  --stripe: var(--line-on-ink);
+  --bg: var(--ink);
+}
+
+.label {
+  background: var(--bg);
+  padding-inline: var(--s-3);
+  line-height: 1;
+}

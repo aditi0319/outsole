@@ -1,0 +1,40 @@
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--gutter);
+  border-top: var(--rule);
+  border-bottom: var(--rule);
+}
+
+.label,
+.aside {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  font-weight: 400;
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.aside {
+  color: var(--stone-ink);
+  text-align: right;
+}
+
+.index {
+  color: var(--clay-text);
+}
+
+.light {
+  border-color: var(--line-on-ink);
+}
+
+.light .index {
+  color: var(--paper);
+}
+
+.light .aside {
+  color: var(--paper-dim);
+}

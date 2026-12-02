@@ -1,0 +1,79 @@
+.summary {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: var(--s-2);
+  border-bottom: var(--rule);
+}
+
+.title,
+.edit {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+
+.edit {
+  border-bottom: 1px solid currentColor;
+}
+
+.edit:hover {
+  color: var(--clay-text);
+}
+
+.lines {
+  display: grid;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-bottom: var(--rule-soft);
+}
+
+.thumb {
+  position: relative;
+}
+
+.qty {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  padding: 0 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+}
+
+.sku {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  color: var(--stone-ink);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.variant {
+  font-size: 0.75rem;
+  color: var(--stone-ink);
+}
+
+.price {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}

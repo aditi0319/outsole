@@ -1,0 +1,129 @@
+.page {
+  padding-top: var(--s-6);
+  overflow: hidden;
+}
+
+/* ---- Reference slip across the top ------------------------------------- */
+.slip {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-inline: var(--gutter);
+  border-block: var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+}
+
+.slip > div {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+}
+
+.slip > div + div {
+  border-top: var(--rule-soft);
+}
+
+@media (min-width: 720px) {
+  .slip {
+    grid-template-columns: auto 1fr auto;
+  }
+  .slip > div {
+    padding: var(--s-2) var(--s-4);
+  }
+  .slip > div:first-child {
+    padding-left: 0;
+  }
+  .slip > div + div {
+    border-top: 0;
+    border-left: var(--rule-soft);
+  }
+}
+
+.slip dt {
+  color: var(--stone-ink);
+}
+
+.slip dd {
+  margin: 0;
+}
+
+.path {
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+/* ---- The number, with the tread-O as the zero -------------------------- */
+.code {
+  padding-inline: var(--gutter);
+  margin-block: var(--s-5) var(--s-4);
+}
+
+.digits {
+  display: flex;
+  align-items: center;
+  font-size: clamp(8rem, 2rem + 36vw, 30rem);
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+}
+
+.o {
+  width: 0.74em;
+  height: 0.74em;
+  margin-inline: 0.03em;
+}
+
+/* ---- Copy + way out ---------------------------------------------------- */
+.foot {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-6) var(--gutter) 0;
+}
+
+@media (min-width: 960px) {
+  .foot {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.line {
+  font-family: var(--font-display);
+  font-size: var(--t-l);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: var(--rule);
+  align-self: start;
+}
+
+.links a {
+  padding: var(--s-3) var(--s-5);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+.links a:first-child {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.links a + a {
+  border-left: var(--rule);
+}
+
+.links a:hover {
+  background: var(--clay);
+  color: var(--paper);
+}

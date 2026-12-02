@@ -1,0 +1,196 @@
+.panel {
+  display: grid;
+}
+
+.group {
+  margin: 0;
+  padding: var(--s-4) var(--gutter) var(--s-5);
+  border: 0;
+  border-bottom: var(--rule);
+  min-width: 0;
+}
+
+.legend {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  float: left; /* lets the legend sit inside the fieldset's padding box */
+}
+
+.legend + * {
+  clear: both;
+}
+
+.hint {
+  color: var(--stone-ink);
+}
+
+.count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  color: var(--stone-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Category checkboxes ----------------------------------------------- */
+.checks {
+  display: grid;
+}
+
+.check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block: var(--s-2);
+  cursor: pointer;
+}
+
+.check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.box {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: var(--rule);
+  transition: background-color var(--dur-1) var(--ease);
+}
+
+.check input:checked + .box {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--paper);
+}
+
+.check input:focus-visible + .box {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+
+.idx {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  color: var(--stone-ink);
+}
+
+.label {
+  font-weight: 500;
+}
+
+.check:hover .label {
+  color: var(--clay-text);
+}
+
+.empty {
+  color: var(--stone);
+}
+
+/* ---- Size grid --------------------------------------------------------- */
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: var(--rule);
+  border-left: var(--rule);
+}
+
+.size {
+  width: 100%;
+  height: 44px;
+  border-right: var(--rule);
+  border-bottom: var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.size:hover:not(:disabled) {
+  background: var(--paper-2);
+}
+
+.size:focus-visible {
+  outline-offset: -4px;
+}
+
+.size:disabled {
+  color: var(--stone);
+  cursor: not-allowed;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.5px),
+    var(--stone) calc(50% - 0.5px),
+    var(--stone) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+
+.size.on,
+.size.on:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---- Colours ----------------------------------------------------------- */
+.colors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--s-4);
+}
+
+.color {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  width: 100%;
+  padding-block: var(--s-2);
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.chip {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--swatch);
+  border: 1px solid rgb(20 20 20 / 0.35);
+}
+
+.color.on .chip {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+
+.color.on {
+  font-weight: 600;
+}
+
+.color:hover {
+  color: var(--clay-text);
+}
+
+/* ---- Clear ------------------------------------------------------------- */
+.clear {
+  margin: var(--s-4) var(--gutter);
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  border-bottom: var(--rule);
+  padding-bottom: 2px;
+}
+
+.clear:hover {
+  color: var(--clay-text);
+  border-color: var(--clay);
+}

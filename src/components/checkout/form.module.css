@@ -1,0 +1,171 @@
+/* Shared layout for checkout steps. */
+
+.step {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.stepTitle {
+  font-size: var(--t-l);
+}
+
+.stepTitle:focus {
+  outline: none;
+}
+
+.fieldset {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  width: 100%;
+  padding: 0 0 var(--s-2);
+  margin-bottom: var(--s-1);
+  border-bottom: var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  float: left;
+}
+
+.legend + * {
+  clear: both;
+}
+
+.row {
+  display: grid;
+  gap: var(--s-4);
+}
+
+@media (min-width: 560px) {
+  .row2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .row3 {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+/* ---- Option cards (delivery, payment method) --------------------------- */
+.options {
+  display: grid;
+  border: var(--rule);
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--s-3);
+  align-items: start;
+  padding: var(--s-4);
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease);
+}
+
+.option + .option {
+  border-top: var(--rule);
+}
+
+.option:hover {
+  background: var(--paper-2);
+}
+
+.option:has(input:checked) {
+  background: var(--paper-2);
+  box-shadow: inset 4px 0 0 var(--ink);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--clay);
+  outline-offset: -4px;
+}
+
+.option input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  border: var(--rule);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.option input:checked::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.option input:focus-visible {
+  outline: none;
+}
+
+.optionTitle {
+  font-weight: 600;
+}
+
+.optionNote {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--stone-ink);
+}
+
+.optionPrice {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+/* ---- Notices + actions ------------------------------------------------- */
+.notice {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: 1px dashed var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.notice strong {
+  font-weight: 500;
+  color: var(--clay-text);
+  text-transform: uppercase;
+  letter-spacing: var(--track-meta);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: var(--rule);
+}
+
+.back {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+}
+
+.back:hover {
+  color: var(--clay-text);
+}
+
+.primary {
+  min-height: 56px;
+  min-width: 220px;
+}
